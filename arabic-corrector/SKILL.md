@@ -43,27 +43,21 @@ First decide the use:
 - **Research only:** study, research, personal writing, articles that earn nothing.
 - **If unsure,** treat it as commercial.
 
-### Tashkeel (diacritization) tools
+### The tools, in the order to use them
 
-| Tool | License | Allowed use | Notes |
-| --- | --- | --- | --- |
-| CAMeL Tools (camel-tools) | MIT; MSA morphology and MLE disambiguator data GPL v2 | Commercial and research | Main tool. Take each word's `diac` from the disambiguator's top analysis. |
-| CATT (catt-tashkeel) | Apache 2.0 (changed from CC-BY-NC) | Commercial and research | Recent neural model; ED model for accuracy, EO for speed. Check the model weights' license in its release before commercial use. |
-| Rababa | BSD-2 | Commercial and research | Runs on CPU (ONNX). |
-| Shakkala | MIT, credit the name «Shakkala» | Commercial and research | Beta, ~95% accuracy claimed; mention Shakkala when its output is used in published work. |
-| libtashkeel | Code MIT; model license not stated | Research only, until the model license is confirmed | Models mainly MSA (from Hareef). |
-| Farasa (farasapy) | Research use only | Research only, never commercial | Diacritizer is slow to start. |
-| Mishkal | GPL | Commercial and research | Error-prone: use last, and never trust it alone. |
+| Tool | License | Allowed use | Good at | Weak at |
+| --- | --- | --- | --- | --- |
+| CAMeL Tools (camel-tools) | MIT; MSA data GPL v2 | Commercial and research | Wrong word shapes and hamza, very few false alarms | Case endings: catches none |
+| CATT (catt-tashkeel) | Apache 2.0 | Commercial and research | Case endings, word shapes, adding tashkeel to plain text | Some false alarms |
+| LanguageTool | LGPL | Commercial and research | Spelling and some grammar in text without tashkeel | Tashkeel and case endings |
+| Farasa (farasapy) | Research use only | Research only, never commercial | Case endings, splitting words, finding names | Many false alarms; removes existing tashkeel |
 
-For commercial text use only the tools allowed for commercial use: CAMeL Tools first, then CATT, Rababa or Shakkala as a second opinion. For research text any of them may be used.
+Small test on planted mistakes (December 2026): case endings, CATT 10 of 12, Farasa 11, CAMeL 0, LanguageTool 0. Word shape and hamza, CAMeL 8 of 8, CATT 7, Farasa 6, LanguageTool 1.
 
-### Spelling and grammar tool
-
-| Tool | License | Allowed use | Notes |
-| --- | --- | --- | --- |
-| LanguageTool | LGPL | Commercial and research | Arabic spelling and grammar rules; runs locally (Java). Treat its flags as suggestions to check, not as fixes. |
-
-If a tool isn't installed or fails, say so in one line and continue with the others; your own review decides in the end. In the report, say which tools were used.
+- For commercial text use CAMeL, then CATT, then LanguageTool. Never Farasa.
+- Treat every flag as a word to look at, not as a mistake.
+- All of them miss plenty of grammar. Always review the i'rab yourself, word by word; that review decides.
+- If a tool isn't installed or fails, say so in one line and continue with the others. In the report, say which tools were used.
 
 ## How to deliver
 
