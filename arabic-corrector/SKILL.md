@@ -1,6 +1,6 @@
 ---
 name: arabic-corrector
-description: Use when the user sends Arabic text (scripts, research, articles, any written Fusha) to check or correct: spelling, grammar, tashkeel, punctuation and style, with each fix explained.
+description: "Use when the user sends Arabic text (scripts, research, articles, any written Fusha) to check or correct: spelling, grammar, tashkeel, punctuation and style, with each fix explained."
 ---
 
 # Arabic corrector skill
